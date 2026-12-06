@@ -1,0 +1,250 @@
+.arena-header,
+.arena-actions,
+.customize {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.arena-header {
+  justify-content: space-between;
+}
+.arena-panel {
+  text-align: center;
+  max-width: 950px;
+  margin: 0 auto 40px;
+}
+.arena-muted {
+  color: var(--muted);
+}
+[hidden] {
+  display: none !important;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+#error {
+  color: var(--accent);
+  min-height: 1em;
+}
+.customize {
+  margin: 18px 0;
+}
+.customize label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+select,
+input[type="color"] {
+  background: var(--card);
+  color: var(--bs-body-color);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px;
+  height: 42px;
+}
+.mascot {
+  position: relative;
+  width: 160px;
+  height: 180px;
+  margin: 22px auto;
+  isolation: isolate;
+}
+.mascot::after {
+  content: "";
+  position: absolute;
+  width: 125px;
+  height: 16px;
+  background: #0002;
+  border-radius: 50%;
+  bottom: 0;
+  left: 15px;
+  z-index: -1;
+}
+.blob {
+  position: absolute;
+  bottom: 15px;
+  left: 16px;
+  width: 120px;
+  height: 135px;
+  background: var(--fighter-color, #9e4c58);
+  border: 3px solid #242827;
+  border-radius: 50% 50% 36% 36%;
+  box-shadow:
+    inset -12px -10px 0 #0002,
+    inset 8px 8px 0 #fff3;
+  transform-origin: bottom;
+}
+.blob::before,
+.blob::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  width: 36px;
+  height: 22px;
+  background: inherit;
+  border: 3px solid #242827;
+  border-radius: 50%;
+}
+.blob::before {
+  left: 8px;
+}
+.blob::after {
+  right: 8px;
+}
+.blob span {
+  display: block;
+  margin-top: 35px;
+  color: #fff;
+  font: bold 34px system-ui;
+  text-shadow: 1px 2px #242827;
+}
+.weapon {
+  position: absolute;
+  right: -8px;
+  top: 70px;
+  font-size: 62px;
+  font-weight: normal;
+  line-height: 1;
+  transform: rotate(-25deg);
+  filter: drop-shadow(2px 3px 0 #0003);
+  transform-origin: bottom left;
+}
+.fighters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 100%;
+  max-width: 320px;
+  margin-inline: auto;
+  padding-top: 16px;
+  border-bottom: 2px solid var(--line);
+}
+.fighter {
+  min-width: 0;
+}
+.fighter-name {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#fighter1 .mascot {
+  transform: scaleX(-1);
+}
+.health {
+  height: 16px;
+  margin-top: 10px;
+  border-radius: 20px;
+  background: var(--pill);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.health > div {
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transition: width 0.18s;
+}
+.hp {
+  color: var(--muted);
+}
+#clock {
+  font: 800 42px system-ui;
+  color: var(--accent);
+  min-height: 64px;
+}
+#instruction {
+  margin-bottom: 0;
+}
+#result {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 20px;
+}
+.strike .weapon {
+  animation: strike 0.13s ease-out;
+}
+.hurt .blob {
+  animation: hurt 0.2s ease-out;
+}
+.defeated .blob {
+  transform: rotate(-75deg) translateX(-10px);
+  opacity: 0.55;
+  transition: 0.5s;
+}
+@keyframes strike {
+  0%,
+  100% {
+    transform: rotate(-25deg);
+  }
+  50% {
+    transform: rotate(20deg);
+  }
+}
+@keyframes hurt {
+  40% {
+    transform: translateX(-10px);
+    filter: brightness(1.7);
+  }
+}
+.search-orbit {
+  font-size: 70px;
+  color: var(--accent);
+  animation: orbit 2s linear infinite;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.leaderboard {
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+.leaderboard h2 {
+  font-size: 1.6rem;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.9rem;
+}
+td,
+th {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--muted);
+  font-weight: 500;
+}
+@media (max-width: 550px) {
+  .arena-panel {
+    padding: 22px 14px;
+  }
+  .mascot {
+    transform: scale(0.85);
+    width: 140px;
+  }
+  #fighter1 .mascot {
+    transform: scale(-0.85, 0.85);
+  }
+  .arena-header {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
